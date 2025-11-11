@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Portfolio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px;
+            background: #333;
+            color: white;
+        }
+
+        .profile-section img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .video-card, .image-card, .doc-card {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .image-card {
+            flex: 1 1 300px;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .image-card img {
+            width: 100%;
+            border-radius: 10px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .doc-card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #333;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .doc-card a:hover {
+            background: #555;
+        }
+
+        footer {
+            text-align: center;
+            background: #333;
+            color: white;
+            padding: 30px 10px;
+        }
+
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive styling */
+        @media (max-width: 768px) {
+            header {
+                padding: 20px;
+            }
+
+            .gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .video-card, .image-card, .doc-card {
+                padding: 15px;
+            }
+
+            video {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        {% if profile %}
+        <div class="profile-section">
+            <img src="{{ profile.profile_picture.url }}" alt="Profile Picture">
+            <h1>{{ profile.name }}</h1>
+            <p>{{ profile.about }}</p>
+        </div>
+        {% endif %}
+    </header>
+
+    <section class="videos">
+        <h2>Video Projects</h2>
+        {% for video in videos %}
+            <div class="video-card">
+                <video controls poster="">
+                    <source src="{{ video.video.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>{{ video.title }}</h3>
+                <p>{{ video.description }}</p>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section class="images">
+        <h2>Image Projects</h2>
+        <div class="gallery">
+            {% for image in images %}
+                <div class="image-card">
+                    <img src="{{ image.image.url }}" alt="{{ image.title }}">
+                    <h3>{{ image.title }}</h3>
+                    <p>{{ image.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="documents">
+        <h2>Document Projects</h2>
+        {% for doc in documents %}
+            <div class="doc-card">
+                <h3>{{ doc.title }}</h3>
+                <p>{{ doc.description }}</p>
+                <a href="{{ doc.document.url }}" target="_blank">View / Download</a>
+            </div>
+        {% endfor %}
+    </section>
+
+    <footer>
+        {% if contact %}
+        <h2>Contact</h2>
+        <p>Phone: {{ contact.phone }}</p>
+        <p>Email: <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+        {% endif %}
+    </footer>
+
+</body>
+</html>
